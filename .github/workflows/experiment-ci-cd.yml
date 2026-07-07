@@ -3,6 +3,7 @@ on:
   pull_request:
     branches:
       - main #Executar quando houver um pull_request na branch main
+
 jobs: #Define os 3 Jobs que serão executados no workflow
   build: #Job responsável por compilar o projeto
     runs-on: ubuntu-latest #Os comandos serão executados na última versão da distribuição Ubuntu
@@ -36,8 +37,8 @@ jobs: #Define os 3 Jobs que serão executados no workflow
 
       - name: Build tests
         run: |
-          sudo apt-get install libcriterion-dev
-          sudo apt-get install meson
+          sudo apt-get update --fix-missing
+          sudo apt-get install -y --fix-missing libcriterion-dev meson
           cd test
           gcc -o test test.c -lcriterion
           ./test --xml > test.xml
